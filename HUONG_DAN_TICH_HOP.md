@@ -12,7 +12,7 @@ npm install && npm run build
 ```
 Sau đó chạy:
 ```
-php artisan migrate                              # tạo bảng home_banners + cột products.search_text (tự điền cho SP cũ)
+php artisan migrate                              # tạo bảng home_banners, site_settings + cột products.search_text (tự điền cho SP cũ)
 php artisan db:seed --class=HomeBannerSeeder     # 4 banner mặc định
 php artisan storage:link                         # nếu chưa chạy
 php artisan view:clear && php artisan config:clear
@@ -22,7 +22,9 @@ php artisan view:clear && php artisan config:clear
 | Tính năng | Ở đâu |
 |---|---|
 | Banner 2x2 do admin chọn (thay sản phẩm ngẫu nhiên), tự chuyển ảnh 3–8s | `partials/home-banners`, `public/css/home-banners.css`, `public/js/home-banners.js` |
-| Trang admin sửa banner | `/admin/banners` (AdminBannerController) |
+| Video dọc bên phải trang chủ (thay panel chào mừng, đã bỏ) | `partials/home-video`, bảng `site_settings`, file mặc định `public/videos/` |
+| Trang admin sửa banner **và video** | `/admin/banners` (AdminBannerController) |
+| Layout admin dùng chung (topbar + sidebar đầy đủ cho mọi trang admin) | `resources/views/layouts/admin.blade.php`, `public/css/admin-layout.css` |
 | Thống kê admin: doanh thu 7 ngày, đơn theo trạng thái, top bán chạy, sắp hết hàng | `/admin/stats` (AdminStatsController) |
 | Tìm kiếm không dấu ("ao khoac" ra "Áo khoác") | cột `products.search_text` + scope `filter` trong `Product` |
 | Đa ngôn ngữ vi/en/ja + chuyển ngôn ngữ | `lang/{vi,en,ja}/shop.php`, middleware `SetLocale`, menu ngôn ngữ ở header trang chủ |
@@ -32,7 +34,15 @@ php artisan view:clear && php artisan config:clear
 | Component `<x-error-message>`, `<x-empty-state>` | `resources/views/components/` |
 | Validate sản phẩm: tên ≥ 3 ký tự, giá > 0 | `AdminProductController` |
 
+## Layout admin thống nhất
+Mọi trang admin (đơn hàng, chi tiết đơn, sản phẩm, thêm/sửa sản phẩm, phản hồi, banner & video, thống kê) giờ dùng chung `layouts/admin.blade.php`:
+- Topbar: logo, ô tìm kiếm (trang nào có thì hiện), Xem website, Thống kê, Phản hồi, menu tài khoản (Đăng xuất).
+- Sidebar: Thống kê, Q.lý đơn hàng, Q.lý sản phẩm, Thêm sản phẩm, Banner & video, Phản hồi khách hàng; mục đang mở tự sáng lên.
+- Thông báo thành công/lỗi hiển thị một chỗ trong layout, không còn lặp ở từng trang.
+Trang admin mới sau này chỉ cần: `@extends('layouts.admin')`, `@section('title', '...')`, `@section('content') ... @endsection`.
+
 ## Lưu ý
+- Upload video cần PHP cho phép file lớn: `upload_max_filesize` và `post_max_size` phải ≥ 20M (file `config/php.ini` của project đang là 10M, hãy nâng lên nếu muốn upload video gần 20 MB).
 - Đa ngôn ngữ hiện áp dụng cho **trang chủ, thẻ sản phẩm, trang lỗi**. Các trang khác (giỏ hàng, thanh toán, đơn hàng, admin...) vẫn tiếng Việt. Tên sản phẩm/danh mục lấy từ DB nên không tự dịch.
 - Giá USD/JPY chỉ để **tham khảo** (27.000đ = 1$, 179đ = 1¥); giỏ hàng và đơn hàng vẫn tính bằng VND.
 - Ngôn ngữ mặc định đã đổi thành `vi` (config/app.php).

@@ -1,34 +1,16 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phản Hồi Khách Hàng - Admin</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body class="bg-light">
+@extends('layouts.admin')
 
-<div class="container py-4">
+@section('title', 'Phản hồi khách hàng')
+
+@section('content')
+<div class="admin-page">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h3 class="fw-bold text-dark mb-0">
             <i class="fa-solid fa-comments text-primary me-2"></i>Phản Hồi Khách Hàng
             <span class="badge bg-secondary fs-6 ms-2">{{ $feedbacks->total() }}</span>
         </h3>
-        <div>
-            <a href="{{ route('admin.orders.index') }}" class="btn btn-outline-secondary btn-sm me-1">Đơn hàng</a>
-            <a href="{{ route('admin.products.index') }}" class="btn btn-outline-secondary btn-sm me-1">Sản phẩm</a>
-            <a href="/" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-house me-1"></i> Xem Website</a>
-        </div>
     </div>
 
-    @include('partials.flash-errors')
-    @if(session('success'))
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            <i class="fa-solid fa-circle-check me-2"></i>{{ session('success') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    @endif
 
     <div class="card border-0 shadow-sm rounded-3 p-3 mb-4">
         <form action="{{ route('admin.feedback.index') }}" method="GET" class="row g-2 align-items-center">
@@ -116,7 +98,4 @@
         @endif
     </div>
 </div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+@endsection

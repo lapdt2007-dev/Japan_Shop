@@ -1,16 +1,11 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <title>Chỉnh Sửa Sản Phẩm</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light p-4">
+@extends('layouts.admin')
 
-<div class="container bg-white p-4 rounded-3 shadow-sm" style="max-width: 650px;">
+@section('title', 'Sửa sản phẩm #' . $product->id)
+
+@section('content')
+<div class="bg-white p-4 rounded-3 shadow-sm admin-form-card" style="max-width: 650px;">
     <h3 class="fw-bold text-warning mb-4">✏️ Chỉnh Sửa Sản Phẩm #{{ $product->id }}</h3>
 
-    @include('partials.flash-errors')
     <form action="{{ route('admin.products.update', $product->id) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
@@ -107,6 +102,4 @@
         </div>
     </form>
 </div>
-
-</body>
-</html>
+@endsection

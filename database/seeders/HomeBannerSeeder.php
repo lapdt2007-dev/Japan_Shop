@@ -3,12 +3,9 @@
 namespace Database\Seeders;
 
 use App\Models\HomeBanner;
+use App\Models\SiteSetting;
 use Illuminate\Database\Seeder;
 
-/**
- * Banner mặc định, lấy từ homeMediaDefaults.ts của bản React.
- * Chạy:  php artisan db:seed --class=HomeBannerSeeder
- */
 class HomeBannerSeeder extends Seeder
 {
     public function run(): void
@@ -38,6 +35,11 @@ class HomeBannerSeeder extends Seeder
 
         foreach ($banners as $i => $banner) {
             HomeBanner::updateOrCreate(['sort_order' => $i + 1], $banner + ['sort_order' => $i + 1]);
+        }
+
+        // Video dọc bên phải trang chủ (chỉ đặt mặc định nếu admin chưa chọn video)
+        if (!SiteSetting::get('home_video')) {
+            SiteSetting::put('home_video', '/videos/1796028682749-7u0tkq.mp4');
         }
     }
 }

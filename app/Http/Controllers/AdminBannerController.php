@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\HomeBanner;
+use App\Models\SiteSetting;
 use App\Services\ImageService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -19,7 +20,9 @@ class AdminBannerController extends Controller
     {
         $banners = HomeBanner::orderBy('sort_order')->get();
 
-        return view('admin.banners.index', compact('banners'));
+        $homeVideo = SiteSetting::mediaUrl(SiteSetting::get('home_video'));
+
+        return view('admin.banners.index', compact('banners', 'homeVideo'));
     }
 
     public function update(Request $request, HomeBanner $banner)
@@ -75,5 +78,44 @@ class AdminBannerController extends Controller
         }
 
         return redirect()->route('admin.banners.index')->with('success', 'Đã cập nhật banner "' . $banner->title . '".');
+    }
+
+    /** Đổi / xóa video bên phải trang chủ (MP4, dưới 20 MB). */
+    public function updateVideo(Request $request)
+    {
+        $request->validate([
+            'video' => ['nullable', 'file', 'mimetypes:video/mp4', 'max:20480'],
+        ], [
+            'video.mimetypes' => 'Video phải là file MP4.',
+            'video.max'       => 'Video cần nhỏ hơn 20 MB.',
+            'video.uploaded'  => 'Không tải được video (file có thể vượt giới hạn upload của máy chủ).',
+        ]);
+
+        $old = SiteSetting::get('home_video');
+
+        if ($request->boolean('remove_video')) {
+            SiteSetting::put('home_video', null);
+            $this->deleteStoredVideo($old);
+
+            return redirect()->route('admin.banners.index')->with('success', 'Đã xóa video trang chủ.');
+        }
+
+        if (!$request->hasFile('video')) {
+            return back()->withErrors(['video' => 'Vui lòng chọn file video MP4.']);
+        }
+
+        $path = $request->file('video')->store('videos', 'public');
+        SiteSetting::put('home_video', $path);
+        $this->deleteStoredVideo($old);
+
+        return redirect()->route('admin.banners.index')->with('success', 'Đã cập nhật video trang chủ.');
+    }
+
+    /** Chỉ xóa file do admin upload (đường dẫn trên disk public), không đụng video mặc định /videos/... */
+    private function deleteStoredVideo(?string $path): void
+    {
+        if ($path && !str_starts_with($path, '/') && !filter_var($path, FILTER_VALIDATE_URL)) {
+            Storage::disk('public')->delete($path);
+        }
     }
 }

@@ -1,22 +1,18 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thống kê - Japan Shop</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; background: #f5f5f7; }
+@extends('layouts.admin')
+
+@section('title', 'Thống kê')
+
+@push('styles')
+<style>
         .chart { display: flex; align-items: flex-end; gap: 12px; height: 200px; padding-top: 8px; }
         .chart-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
         .chart-bar { width: 100%; max-width: 48px; min-height: 2px; background: #e2231a; border-radius: 6px 6px 0 0; }
         .chart-val { font-size: .7rem; color: #666; margin-bottom: 2px; white-space: nowrap; }
         .chart-lbl { font-size: .75rem; color: #888; margin-top: 6px; }
     </style>
-</head>
-<body>
+@endpush
+
+@section('content')
 @php
     $money = fn ($n) => number_format($n, 0, ',', '.') . 'đ';
     $compact = function ($n) {
@@ -30,19 +26,8 @@
     ];
 @endphp
 
-<nav class="navbar bg-white border-bottom mb-4">
-    <div class="container">
-        <a class="navbar-brand fw-bold text-danger" href="{{ route('admin.orders.index') }}">Japan Shop</a>
-        <div class="d-flex gap-3 small">
-            <a href="{{ route('admin.orders.index') }}" class="text-decoration-none">Đơn hàng</a>
-            <a href="{{ route('admin.products.index') }}" class="text-decoration-none">Sản phẩm</a>
-            <a href="{{ route('admin.banners.index') }}" class="text-decoration-none">Banner</a>
-            <a href="{{ route('home') }}" class="text-decoration-none"><i class="fa-solid fa-house me-1"></i>Xem website</a>
-        </div>
-    </div>
-</nav>
 
-<div class="container pb-5">
+<div class="admin-page">
     <h4 class="fw-bold mb-3"><i class="fa-solid fa-chart-column text-danger me-2"></i>Thống kê cửa hàng</h4>
 
     <div class="row g-3 mb-4">
@@ -133,5 +118,4 @@
         </div>
     </div>
 </div>
-</body>
-</html>
+@endsection

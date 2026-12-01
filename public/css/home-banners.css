@@ -60,3 +60,35 @@
 @media (max-width: 575.98px) {
   .home-banners { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Video dọc bên phải (chuyển từ Home.css của bản React) */
+.home-video {
+  position: relative;
+  height: 100%;
+  min-height: 260px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #111;
+}
+
+.home-video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #111;
+}
+
+.home-video-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #666;
+  font-size: 2.5rem;
+}
+
+@media (max-width: 991.98px) {
+  .home-video { height: auto; min-height: 0; aspect-ratio: 9 / 16; max-height: 480px; }
+}

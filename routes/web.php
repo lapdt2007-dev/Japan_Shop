@@ -98,6 +98,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', AdminMiddleware::cla
     Route::get('/stats', [AdminStatsController::class, 'index'])->name('stats.index');
 
     Route::get('/banners', [AdminBannerController::class, 'index'])->name('banners.index');
+    Route::put('/banners/video', [AdminBannerController::class, 'updateVideo'])->name('banners.video');
     Route::put('/banners/{banner}', [AdminBannerController::class, 'update'])->name('banners.update');
 });
 

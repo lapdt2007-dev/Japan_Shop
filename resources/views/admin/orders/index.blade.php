@@ -1,15 +1,10 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quản lý đơn hàng - Kênh người bán</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+@extends('layouts.admin')
+
+@section('title', 'Quản lý đơn hàng')
+
+@push('styles')
     <link rel="stylesheet" href="{{ asset('css/admin-orders.css') }}">
-</head>
-<body>
+@endpush
 
 @php
     $tabs = [
@@ -40,52 +35,18 @@
     $to   = min($last, $cur + 2);
 @endphp
 
-<header class="topbar">
-    <div class="topbar-inner">
-        <a href="{{ route('admin.orders.index') }}" class="brand">Japan Shop</a>
-
-        <form class="search-box" action="{{ route('admin.orders.index') }}" method="GET" role="search">
+@section('search')
+<form class="search-box" action="{{ route('admin.orders.index') }}" method="GET" role="search">
             @if($current !== '')
                 <input type="hidden" name="status" value="{{ $current }}">
             @endif
             <input type="text" name="keyword" value="{{ $keyword }}" placeholder="Tìm theo mã đơn, tên người nhận, số điện thoại" aria-label="Tìm đơn hàng">
             <button type="submit">Tìm kiếm</button>
         </form>
+@endsection
 
-        <nav class="top-links">
-            <a href="/"><i class="fa-solid fa-house"></i>Xem website</a>
-            <a href="{{ route('admin.feedback.index') }}"><i class="fa-solid fa-comment-dots"></i>Phản hồi</a>
-            <a href="{{ route('admin.stats.index') }}"><i class="fa-solid fa-chart-column"></i>Thống kê</a>
-            <a href="{{ route('admin.banners.index') }}"><i class="fa-regular fa-images"></i>Banner</a>
-        </nav>
-    </div>
-</header>
-
-<div class="shell">
-    <aside class="side">
-        <h2>Kênh người bán</h2>
-        <a href="{{ route('admin.orders.index') }}" class="active">Q.lý đơn hàng</a>
-        <a href="{{ route('admin.products.index') }}">Q.lý sản phẩm</a>
-        <a href="{{ route('admin.products.create') }}">Thêm sản phẩm</a>
-        <a href="{{ route('admin.feedback.index')}}">Phản hồi khách hàng</a>
-    </aside>
-
-    <main class="content">
-
-        @if(session('success'))
-            <div class="alert alert-success alert-dismissible fade show" role="alert">
-                {{ session('success') }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
-            </div>
-        @endif
-        @if(session('error'))
-            <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                {{ session('error') }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
-            </div>
-        @endif
-
-        <div class="page-head">
+@section('content')
+<div class="page-head">
             <div>
                 <h1>Đơn hàng</h1>
                 <div class="total tnum">{{ number_format($orders->total()) }} đơn hàng{{ ($keyword !== '' || $current !== '') ? ' khớp bộ lọc' : '' }}</div>
@@ -234,10 +195,9 @@
                 </nav>
             @endif
         </section>
-    </main>
-</div>
+@endsection
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+@push('scripts')
 <script>
     // Bấm vào cả dòng để mở chi tiết đơn (bỏ qua khi bấm vào link/nút bên trong)
     document.querySelectorAll('tr[data-href]').forEach(function (row) {
@@ -247,5 +207,4 @@
         });
     });
 </script>
-</body>
-</html>
+@endpush

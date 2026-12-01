@@ -105,20 +105,7 @@
         }
 
         /* ===== WELCOME PANEL bên phải ===== */
-        .welcome-panel {
-            background: linear-gradient(160deg, #fff4e6 0%, #ffe8d6 100%);
-            border-radius: 14px;
-            padding: 18px;
-            height: 100%;
-        }
 
-        .welcome-panel .stat-icon {
-            width: 34px; height: 34px;
-            border-radius: 8px;
-            display: flex; align-items: center; justify-content: center;
-            background: #fff;
-            font-size: 0.9rem;
-        }
 
         /* ===== PRODUCT CARD (giữ nguyên từ bản gốc) ===== */
         .product-card {
@@ -355,34 +342,9 @@
                     @include('partials.home-banners', ['banners' => $banners])
                 </div>
 
-                <!-- ===== PANEL CHÀO MỪNG BÊN PHẢI ===== -->
+                <!-- ===== VIDEO BÊN PHẢI ===== -->
                 <div class="col-lg-3">
-                    <div class="welcome-panel">
-                        <h6 class="fw-bold mb-1"><i class="fa-solid fa-torii-gate text-danger me-1"></i>{{ __('shop.welcome_title') }}</h6>
-                        <p class="small text-muted mb-3">{{ __('shop.welcome_sub') }}</p>
-
-                        <div class="d-flex gap-2 mb-3">
-                            <div class="text-center flex-fill">
-                                <div class="stat-icon mx-auto mb-1"><i class="fa-solid fa-shield-halved text-danger"></i></div>
-                                <div class="small">{{ __('shop.welcome_cert') }}</div>
-                            </div>
-                            <div class="text-center flex-fill">
-                                <div class="stat-icon mx-auto mb-1"><i class="fa-solid fa-tags text-danger"></i></div>
-                                <div class="small">{{ __('shop.welcome_voucher') }}</div>
-                            </div>
-                            <div class="text-center flex-fill">
-                                <div class="stat-icon mx-auto mb-1"><i class="fa-solid fa-clock text-danger"></i></div>
-                                <div class="small">{{ __('shop.welcome_after') }}</div>
-                            </div>
-                        </div>
-
-                        @guest
-                            <a href="{{ route('login') }}" class="btn btn-danger w-100 fw-bold rounded-pill">{{ __('shop.login_now') }}</a>
-                            <a href="{{ route('register') }}" class="btn btn-outline-danger w-100 fw-bold rounded-pill mt-2">{{ __('shop.register') }}</a>
-                        @else
-                            <a href="{{ route('home') }}#products-section" class="btn btn-danger w-100 fw-bold rounded-pill">{{ __('shop.shop_now') }}</a>
-                        @endguest
-                    </div>
+                    @include('partials.home-video', ['homeVideo' => $homeVideo])
                 </div>
             </div>
 

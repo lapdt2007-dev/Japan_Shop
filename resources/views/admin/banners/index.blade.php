@@ -1,43 +1,55 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quản lý  banner - Japan Shop</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; background: #f5f5f7; }
+@extends('layouts.admin')
+
+@section('title', 'Banner & video')
+
+@push('styles')
+<style>
         .thumb { position: relative; width: 120px; }
         .thumb img { width: 120px; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; border: 1px solid #ddd; }
         .thumb .form-check { position: absolute; top: 4px; left: 6px; background: rgba(255,255,255,.9); padding: 0 6px 0 22px; border-radius: 4px; font-size: .75rem; }
     </style>
-</head>
-<body>
-<nav class="navbar bg-white border-bottom mb-4">
-    <div class="container">
-        <a class="navbar-brand fw-bold text-danger" href="{{ route('admin.orders.index') }}">Japan Shop</a>
-        <div class="d-flex gap-3 small">
-            <a href="{{ route('admin.products.index') }}" class="text-decoration-none">Sản phẩm</a>
-            <a href="{{ route('admin.orders.index') }}" class="text-decoration-none">Đơn hàng</a>
-            <a href="{{ route('admin.stats.index') }}" class="text-decoration-none">Thống kê</a>
-            <a href="{{ route('home') }}" class="text-decoration-none"><i class="fa-solid fa-house me-1"></i>Xem website</a>
-        </div>
-    </div>
-</nav>
+@endpush
 
-<div class="container pb-5">
-    <h4 class="fw-bold mb-1"><i class="fa-regular fa-images text-danger me-2"></i>Quản lý banner trang chủ</h4>
+@section('content')
+<div class="admin-page">
+    <h4 class="fw-bold mb-1"><i class="fa-regular fa-images text-danger me-2"></i>Banner &amp; video trang chủ</h4>
     <p class="text-muted small">4 ô banner hiển thị ở trang chủ. Mỗi ô có tối đa 6 ảnh (JPG/PNG/WEBP, dưới 2 MB) và tự chuyển ảnh.</p>
 
-    @if(session('success'))
-        <div class="alert alert-success"><i class="fa-solid fa-circle-check me-2"></i>{{ session('success') }}</div>
-    @endif
-    @if($errors->any())
-        <div class="alert alert-danger"><ul class="mb-0 ps-3">@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>
-    @endif
 
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <h6 class="fw-bold mb-1"><i class="fa-solid fa-circle-play text-danger me-2"></i>Video bên phải trang chủ</h6>
+            <p class="text-muted small mb-3">File MP4, dưới 20 MB. Video tự phát, tắt tiếng và lặp lại.</p>
+            <div class="row g-3 align-items-start">
+                <div class="col-sm-4 col-md-3">
+                    @if($homeVideo)
+                        <video src="{{ $homeVideo }}" muted controls preload="metadata" style="width:100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 10px; background:#111;"></video>
+                    @else
+                        <div class="d-grid text-muted bg-light rounded-3" style="aspect-ratio: 9/16; place-items:center;"><i class="fa-solid fa-circle-play fa-2x"></i></div>
+                    @endif
+                </div>
+                <div class="col-sm-8 col-md-9">
+                    <form action="{{ route('admin.banners.video') }}" method="POST" enctype="multipart/form-data" class="mb-2">
+                        @csrf
+                        @method('PUT')
+                        <label class="form-label small fw-semibold">Chọn video mới</label>
+                        <input type="file" name="video" class="form-control mb-2" accept="video/mp4" required>
+                        <button type="submit" class="btn btn-danger fw-semibold px-4"><i class="fa-solid fa-upload me-1"></i>Tải lên</button>
+                    </form>
+                    @if($homeVideo)
+                        <form action="{{ route('admin.banners.video') }}" method="POST" onsubmit="return confirm('Xóa video khỏi trang chủ?');">
+                            @csrf
+                            @method('PUT')
+                            <input type="hidden" name="remove_video" value="1">
+                            <button type="submit" class="btn btn-outline-secondary btn-sm"><i class="fa-regular fa-trash-can me-1"></i>Xóa video</button>
+                        </form>
+                    @endif
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h6 class="fw-bold mb-2"><i class="fa-regular fa-images text-danger me-2"></i>4 ô banner</h6>
     <div class="row g-3">
         @foreach($banners as $banner)
             <div class="col-lg-6">
@@ -90,5 +102,4 @@
         <div class="alert alert-warning mt-3">Chưa có banner nào. Chạy <code>php artisan db:seed --class=HomeBannerSeeder</code>.</div>
     @endif
 </div>
-</body>
-</html>
+@endsection

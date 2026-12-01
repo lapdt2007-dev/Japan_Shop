@@ -1,16 +1,11 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <title>Thêm Sản Phẩm Mới</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light p-4">
+@extends('layouts.admin')
 
-<div class="container bg-white p-4 rounded-3 shadow-sm" style="max-width: 700px;">
+@section('title', 'Thêm sản phẩm')
+
+@section('content')
+<div class="bg-white p-4 rounded-3 shadow-sm admin-form-card" style="max-width: 700px;">
     <h3 class="fw-bold text-success mb-4">➕ Thêm Sản Phẩm Mới</h3>
 
-    @include('partials.flash-errors')
     <form action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
 
@@ -90,6 +85,4 @@
         </div>
     </form>
 </div>
-
-</body>
-</html>
+@endsection
