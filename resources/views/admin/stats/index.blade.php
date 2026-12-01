@@ -57,7 +57,7 @@
                     @foreach($chart as $day)
                         <div class="chart-col" title="{{ $day['orders'] }} đơn">
                             <div class="chart-val">{{ $day['revenue'] > 0 ? $compact($day['revenue']) : '' }}</div>
-                            <div class="chart-bar" style="height: {{ round($day['revenue'] / $maxRevenue * 100) }}%"></div>
+                            <div class="chart-bar" data-height="{{ round($day['revenue'] / $maxRevenue * 100) }}"></div>
                             <div class="chart-lbl">{{ $day['label'] }}</div>
                         </div>
                     @endforeach
@@ -119,3 +119,11 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    document.querySelectorAll('.chart-bar[data-height]').forEach(function (bar) {
+        bar.style.height = bar.dataset.height + '%';
+    });
+</script>
+@endpush
