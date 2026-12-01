@@ -125,3 +125,17 @@ Route::get('/phan-hoi', [FeedbackController::class, 'index'])->name('feedback.in
 Route::post('/phan-hoi', [FeedbackController::class, 'store'])
     ->name('feedback.store')
     ->middleware('throttle:5,1');
+
+//test trang lỗi
+if (app()->environment('local')) {
+    Route::get('/test-error/{code}', fn ($code) => abort((int) $code));
+}
+/*
+    /test-error/403
+    /test-error/404
+    /test-error/419
+    /test-error/500
+    /test-error/503 
+
+    ngoài 404 và 500 thì còn lai chưa tạo hàm bắt lỗi
+*/
