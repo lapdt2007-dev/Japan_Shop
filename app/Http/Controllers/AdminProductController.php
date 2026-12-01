@@ -118,9 +118,9 @@ class AdminProductController extends Controller
     {
         return [
             'category_id'     => 'required|exists:categories,id',
-            'name'            => 'required|string|max:255',
+            'name'            => 'required|string|min:3|max:255',
             'description'     => 'nullable|string|max:5000',
-            'price'           => 'required|numeric|min:0',
+            'price'           => 'required|numeric|gt:0',
             'sale_price'      => 'nullable|numeric|min:0|lt:price',
             'quantity'        => 'required|integer|min:0',
             'status'          => 'required|in:0,1',
@@ -137,7 +137,9 @@ class AdminProductController extends Controller
         return [
             'category_id.required' => 'Vui lòng chọn danh mục sản phẩm',
             'name.required'        => 'Vui lòng nhập tên sản phẩm',
+            'name.min'             => 'Tên sản phẩm cần ít nhất 3 ký tự',
             'price.required'       => 'Vui lòng nhập giá gốc',
+            'price.gt'             => 'Giá gốc phải lớn hơn 0',
             'sale_price.lt'        => 'Giá khuyến mãi phải nhỏ hơn giá gốc',
             'quantity.required'    => 'Vui lòng nhập số lượng',
             'thumbnail.image'      => 'File tải lên phải là hình ảnh',

@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class Product extends Model
 {
@@ -16,11 +17,26 @@ class Product extends Model
         'slug',
         'thumbnail',
         'description',
+        'search_text',
         'price',
         'sale_price',
         'quantity',
         'status',
     ];
+
+    /** Tự cập nhật cột tìm kiếm không dấu mỗi khi lưu sản phẩm. */
+    protected static function booted(): void
+    {
+        static::saving(function (Product $product) {
+            $product->search_text = static::normalizeSearch($product->name . ' ' . $product->description);
+        });
+    }
+
+    /** Bỏ dấu + chữ thường: "Áo Khoác Đỏ" -> "ao khoac do". */
+    public static function normalizeSearch(?string $value): string
+    {
+        return Str::lower(Str::ascii((string) $value));
+    }
 
     /* ------------------------------------------------------------------ */
     /*  Quan hệ                                                            */
@@ -93,10 +109,13 @@ class Product extends Model
         $search = $filters['search'] ?? null;
         if (is_string($search) && trim($search) !== '') {
             // Escape % và _ để người dùng không tự tạo wildcard
-            $like = '%' . addcslashes(trim($search), '%_\\') . '%';
+            $like  = '%' . addcslashes(trim($search), '%_\\') . '%';
+            // Tìm không dấu: so khớp trên cột search_text (đã bỏ dấu), vẫn giữ tìm theo chữ gốc
+            $plain = '%' . addcslashes(static::normalizeSearch(trim($search)), '%_\\') . '%';
 
-            $query->where(function ($q) use ($like) {
-                $q->where('name', 'like', $like)
+            $query->where(function ($q) use ($like, $plain) {
+                $q->where('search_text', 'like', $plain)
+                  ->orWhere('name', 'like', $like)
                   ->orWhere('description', 'like', $like);
             });
         }

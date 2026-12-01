@@ -6,6 +6,7 @@
     <title>Thanh Toán - Japan Shop</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ asset('css/loading.css') }}">
 </head>
 <body class="bg-light">
 
@@ -29,7 +30,7 @@
             </div>
         @endif
 
-        <form action="{{ route('checkout.process') }}" method="POST">
+        <form action="{{ route('checkout.process') }}" method="POST" data-loading="page-loading">
             @csrf
             <div class="row g-4">
                 
@@ -181,5 +182,7 @@
 
     <!-- Bootstrap 5 JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <x-loading full-page id="page-loading" message="Đang tạo đơn hàng, vui lòng đừng đóng trang..." />
+    <script src="{{ asset('js/shop-loading.js') }}"></script>
 </body>
 </html>

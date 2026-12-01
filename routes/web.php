@@ -15,6 +15,9 @@ use App\Http\Controllers\WorldController;
 use App\Http\Middleware\AdminMiddleware;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminFeedbackController;
+use App\Http\Controllers\AdminBannerController;
+use App\Http\Controllers\AdminStatsController;
+use App\Http\Controllers\LocaleController;
 
 /*
 |--------------------------------------------------------------------------
@@ -24,6 +27,7 @@ use App\Http\Controllers\AdminFeedbackController;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/product/{slug}', [ProductController::class, 'show'])->name('client.products.show');
 Route::get('/hang-hoa', [ProductController::class, 'index'])->name('products.index');
+Route::get('/lang/{locale}', [LocaleController::class, 'switch'])->name('lang.switch');
 Route::get('/gioi-thieu', [AboutController::class, 'index'])->name('about.index');
 Route::get('/quoc-te', [WorldController::class, 'index'])->name('world.index');
 
@@ -90,6 +94,11 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', AdminMiddleware::cla
     Route::delete('/feedback/{feedback}', [AdminFeedbackController::class, 'destroy'])->name('feedback.destroy');
 
     Route::resource('products', AdminProductController::class)->except('show');
+
+    Route::get('/stats', [AdminStatsController::class, 'index'])->name('stats.index');
+
+    Route::get('/banners', [AdminBannerController::class, 'index'])->name('banners.index');
+    Route::put('/banners/{banner}', [AdminBannerController::class, 'update'])->name('banners.update');
 });
 
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,6 +13,7 @@
 
     <!-- CSS dùng chung cho sidebar + layout (tách riêng, không lặp code) -->
     <link rel="stylesheet" href="{{ asset('css/sidebar-layout.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/home-banners.css') }}">
 
     <style>
         body {
@@ -177,22 +178,22 @@
     <!-- ============ SIDEBAR TRÁI ============ -->
     <aside class="side-nav d-flex flex-column">
         <a href="{{ route('home') }}" class="{{ request()->routeIs('home') && !request('category') && !request('search') ? 'active' : '' }}">
-            <i class="fa-solid fa-house"></i> Trang chủ
+            <i class="fa-solid fa-house"></i> {{ __('shop.nav_home') }}
         </a>
         <a href="{{ route('products.index') }}" class="{{ request()->routeIs('products.index') ? 'active' : '' }}">
-            <i class="fa-solid fa-bag-shopping"></i> Mua
+            <i class="fa-solid fa-bag-shopping"></i> {{ __('shop.nav_buy') }}
         </a>
         <a href="{{ route('orders.index') }}" class="{{ request()->routeIs('orders.index') ? 'active' : '' }}">
-            <i class="fa-solid fa-box-open"></i> Hàng hóa
+            <i class="fa-solid fa-box-open"></i> {{ __('shop.nav_goods') }}
         </a>
         <a href="{{ route('about.index') }}" class="{{ request()->routeIs('about.index') ? 'active' : '' }}">
-            <i class="fa-solid fa-circle-info"></i> Giới thiệu
+            <i class="fa-solid fa-circle-info"></i> {{ __('shop.nav_about') }}
         </a>
         <a href="{{ route('world.index') }}" class="{{ request()->routeIs('world.index') ? 'active' : '' }}">
-            <i class="fa-solid fa-earth-asia"></i> Quốc tế
+            <i class="fa-solid fa-earth-asia"></i> {{ __('shop.nav_world') }}
         </a>
         <a href="{{ route('feedback.index') }}" class="{{ request()->routeIs('feedback.index') ? 'active' : '' }}">
-            <i class="fa-solid fa-comment-dots"></i> Phản hồi
+            <i class="fa-solid fa-comment-dots"></i> {{ __('shop.nav_feedback') }}
         </a>
     </aside>
 
@@ -211,9 +212,9 @@
                     <!-- Ô tìm kiếm -->
                     <form action="{{ route('home') }}" method="GET" class="flex-grow-1" style="max-width: 620px;">
                         <div class="input-group search-pill">
-                            <input type="text" name="search" class="form-control ps-3" placeholder="Tìm kiếm sản phẩm, thương hiệu..." value="{{ request('search') }}">
+                            <input type="text" name="search" class="form-control ps-3" placeholder="{{ __('shop.search_placeholder') }}" value="{{ request('search') }}">
                             <button class="btn btn-search" type="submit">
-                                <i class="fa-solid fa-magnifying-glass me-1"></i> Tìm kiếm
+                                <i class="fa-solid fa-magnifying-glass me-1"></i> {{ __('shop.search') }}
                             </button>
                         </div>
                     </form>
@@ -221,11 +222,11 @@
                     <!-- Menu icon tiện ích (giống mẫu: Mua / Hàng hóa / Chat / Shop) -->
                     <div class="d-none d-xl-flex align-items-center gap-4">
                         <a href="{{ route('products.index') }}" class="header-icon-link">
-                            <i class="fa-solid fa-bag-shopping"></i> Mua sắm
+                            <i class="fa-solid fa-bag-shopping"></i> {{ __('shop.hdr_shop') }}
                         </a>
                         <div class="dropdown">
                             <button class="header-icon-link border-0 bg-transparent" type="button" data-bs-toggle="dropdown">
-                                <i class="fa-solid fa-layer-group"></i> Danh mục
+                                <i class="fa-solid fa-layer-group"></i> {{ __('shop.hdr_categories') }}
                             </button>
                             <ul class="dropdown-menu shadow-sm">
                                 @foreach($categories as $category)
@@ -234,22 +235,32 @@
                             </ul>
                         </div>
                         <a href="{{ route('feedback.index') }}" class="header-icon-link">
-                            <i class="fa-solid fa-headset"></i> Hỗ trợ
+                            <i class="fa-solid fa-headset"></i> {{ __('shop.hdr_support') }}
                         </a>
                         <a href="{{ route('about.index') }}" class="header-icon-link">
-                            <i class="fa-solid fa-shop"></i> Về chúng tôi
+                            <i class="fa-solid fa-shop"></i> {{ __('shop.hdr_about') }}
                         </a>
                     </div>
 
                     <!-- Icon tiện ích -->
                     <div class="d-flex align-items-center gap-4 ms-auto">
+                        <div class="dropdown">
+                            <button class="header-icon-link border-0 bg-transparent" type="button" data-bs-toggle="dropdown" aria-label="{{ __('shop.language') }}">
+                                <i class="fa-solid fa-language"></i> {{ strtoupper(app()->getLocale()) }}
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                                <li><a class="dropdown-item {{ app()->getLocale() === 'vi' ? 'active' : '' }}" href="{{ route('lang.switch', 'vi') }}">Tiếng Việt</a></li>
+                                <li><a class="dropdown-item {{ app()->getLocale() === 'en' ? 'active' : '' }}" href="{{ route('lang.switch', 'en') }}">English</a></li>
+                                <li><a class="dropdown-item {{ app()->getLocale() === 'ja' ? 'active' : '' }}" href="{{ route('lang.switch', 'ja') }}">日本語</a></li>
+                            </ul>
+                        </div>
                         <a href="{{ Route::has('cart.index') ? route('cart.index') : '#' }}" class="header-icon-link position-relative">
                             <i class="fa-solid fa-cart-shopping"></i>
                             @php $cartCount = array_sum(array_column(session('cart', []), 'quantity')); @endphp
                             @if($cartCount > 0)
                                 <span class="position-absolute translate-middle badge rounded-pill bg-danger" style="top:0; left:22px; font-size:0.6rem;">{{ $cartCount }}</span>
                             @endif
-                            Giỏ hàng
+                            {{ __('shop.cart') }}
                         </a>
 
                         @auth
@@ -260,24 +271,26 @@
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-end shadow-sm">
                                     @if(auth()->user()->role === 'admin')
-                                        <li><a class="dropdown-item text-danger fw-bold" href="{{ route('admin.orders.index') }}"><i class="fa-solid fa-user-shield me-2"></i>Trang Quản Lý Admin</a></li>
-                                        <li><a class="dropdown-item fw-semibold" href="{{ route('admin.products.index') }}"><i class="fa-solid fa-boxes-stacked me-2"></i>Quản Lý Sản Phẩm</a></li>
+                                        <li><a class="dropdown-item text-danger fw-bold" href="{{ route('admin.orders.index') }}"><i class="fa-solid fa-user-shield me-2"></i>{{ __('shop.menu_admin') }}</a></li>
+                                        <li><a class="dropdown-item fw-semibold" href="{{ route('admin.products.index') }}"><i class="fa-solid fa-boxes-stacked me-2"></i>{{ __('shop.menu_products') }}</a></li>
+                                        <li><a class="dropdown-item fw-semibold" href="{{ route('admin.banners.index') }}"><i class="fa-regular fa-images me-2"></i>{{ __('shop.menu_banners') }}</a></li>
+                                        <li><a class="dropdown-item fw-semibold" href="{{ route('admin.stats.index') }}"><i class="fa-solid fa-chart-column me-2"></i>{{ __('shop.menu_stats') }}</a></li>
                                         <li><hr class="dropdown-divider"></li>
                                     @endif
-                                    <li><a class="dropdown-item" href="{{ route('cart.index') }}"><i class="fa-solid fa-cart-shopping me-2"></i>Giỏ hàng của tôi</a></li>
-                                    <li><a class="dropdown-item" href="{{ route('orders.index') }}"><i class="fa-solid fa-clipboard-list me-2"></i>Lịch sử mua hàng</a></li>
+                                    <li><a class="dropdown-item" href="{{ route('cart.index') }}"><i class="fa-solid fa-cart-shopping me-2"></i>{{ __('shop.menu_cart') }}</a></li>
+                                    <li><a class="dropdown-item" href="{{ route('orders.index') }}"><i class="fa-solid fa-clipboard-list me-2"></i>{{ __('shop.menu_orders') }}</a></li>
                                     <li><hr class="dropdown-divider"></li>
                                     <li>
                                         <form action="{{ route('logout') }}" method="POST">
                                             @csrf
-                                            <button type="submit" class="dropdown-item text-danger fw-semibold"><i class="fa-solid fa-right-from-bracket me-2"></i>Đăng xuất</button>
+                                            <button type="submit" class="dropdown-item text-danger fw-semibold"><i class="fa-solid fa-right-from-bracket me-2"></i>{{ __('shop.logout') }}</button>
                                         </form>
                                     </li>
                                 </ul>
                             </div>
                         @else
                             <a href="{{ route('login') }}" class="header-icon-link">
-                                <i class="fa-solid fa-right-to-bracket"></i> Đăng nhập
+                                <i class="fa-solid fa-right-to-bracket"></i> {{ __('shop.login') }}
                             </a>
                         @endauth
                     </div>
@@ -304,12 +317,6 @@
 
         <main class="container-fluid px-3 px-lg-4 py-4">
             @php
-                $promoProducts = $products->take(10)->values();
-                $resolveImg = function ($product) {
-                    $img = $product->thumbnail ?? '';
-                    if (!$img) return 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23f1f1f1%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-family=%22sans-serif%22 font-size=%2216%22 fill=%22%23999%22 text-anchor=%22middle%22 dy=%22.3em%22%3EJapan Shop%3C/text%3E%3C/svg%3E';
-                    return filter_var($img, FILTER_VALIDATE_URL) ? $img : asset('storage/' . ltrim($img, '/'));
-                };
 
                 // Map icon cho từng danh mục theo slug
                 $categoryIcons = [
@@ -328,11 +335,11 @@
                 <!-- ===== DANH SÁCH DANH MỤC (dọc) ===== -->
                 <div class="col-lg-3">
                     <div id="category-row" class="bg-white rounded-3 shadow-sm border p-3">
-                        <h6 class="fw-bold text-dark mb-2">Danh sách</h6>
+                        <h6 class="fw-bold text-dark mb-2">{{ __('shop.cat_list') }}</h6>
                         <div class="d-flex flex-column gap-1">
                             <a href="{{ route('home') }}" class="d-flex align-items-center gap-2 px-2 py-1 rounded-2 text-decoration-none {{ !request('category') ? 'bg-danger text-white' : 'text-dark' }}">
                                 <i class="fa-solid fa-boxes-stacked" style="width:16px; font-size:0.8rem;"></i>
-                                <span class="small fw-semibold">Tất Cả Sản Phẩm</span>
+                                <span class="small fw-semibold">{{ __('shop.cat_all') }}</span>
                             </a>
                             @foreach($categories as $category)
                                 <a href="{{ route('home', ['category' => $category->slug]) }}" class="d-flex align-items-center gap-2 px-2 py-1 rounded-2 text-decoration-none {{ request('category') == $category->slug ? 'bg-danger text-white' : 'text-dark' }}">
@@ -345,74 +352,35 @@
                 </div>
 
                 <div class="col-lg-6">
-                    <div class="row g-3 h-100">
-                        <div class="col-md-6">
-                            <div class="promo-box">
-                                <div class="promo-label"><i class="fa-solid fa-fire text-danger me-1"></i>Ưu Đãi Hôm Nay</div>
-                                <div class="promo-imgs">
-                                    @if($promoProducts->get(0)) <img src="{{ $resolveImg($promoProducts[0]) }}" alt="" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23f1f1f1%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-family=%22sans-serif%22 font-size=%2216%22 fill=%22%23999%22 text-anchor=%22middle%22 dy=%22.3em%22%3EJapan Shop%3C/text%3E%3C/svg%3E'"> @endif
-                                    @if($promoProducts->get(1)) <img src="{{ $resolveImg($promoProducts[1]) }}" alt="" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23f1f1f1%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-family=%22sans-serif%22 font-size=%2216%22 fill=%22%23999%22 text-anchor=%22middle%22 dy=%22.3em%22%3EJapan Shop%3C/text%3E%3C/svg%3E'"> @endif
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="promo-box">
-                                <div class="promo-label"><i class="fa-solid fa-truck-fast text-danger me-1"></i>Miễn Phí Vận Chuyển</div>
-                                <div class="promo-imgs">
-                                    @if($promoProducts->get(2)) <img src="{{ $resolveImg($promoProducts[2]) }}" alt="" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23f1f1f1%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-family=%22sans-serif%22 font-size=%2216%22 fill=%22%23999%22 text-anchor=%22middle%22 dy=%22.3em%22%3EJapan Shop%3C/text%3E%3C/svg%3E'"> @endif
-                                    @if($promoProducts->get(3)) <img src="{{ $resolveImg($promoProducts[3]) }}" alt="" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23f1f1f1%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-family=%22sans-serif%22 font-size=%2216%22 fill=%22%23999%22 text-anchor=%22middle%22 dy=%22.3em%22%3EJapan Shop%3C/text%3E%3C/svg%3E'"> @endif
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="promo-box">
-                                <div class="promo-label"><i class="fa-solid fa-star text-danger me-1"></i>Bán Chạy Nhất</div>
-                                <div class="promo-imgs">
-                                    @if($promoProducts->get(4)) <img src="{{ $resolveImg($promoProducts[4]) }}" alt="" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23f1f1f1%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-family=%22sans-serif%22 font-size=%2216%22 fill=%22%23999%22 text-anchor=%22middle%22 dy=%22.3em%22%3EJapan Shop%3C/text%3E%3C/svg%3E'"> @endif
-                                    @if($promoProducts->get(5)) <img src="{{ $resolveImg($promoProducts[5]) }}" alt="" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23f1f1f1%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-family=%22sans-serif%22 font-size=%2216%22 fill=%22%23999%22 text-anchor=%22middle%22 dy=%22.3em%22%3EJapan Shop%3C/text%3E%3C/svg%3E'"> @endif
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="promo-box">
-                                <div class="promo-label"><i class="fa-solid fa-shield-halved text-danger me-1"></i>Hàng Chính Hãng</div>
-                                <div class="promo-imgs">
-                                    @if($promoProducts->get(6)) <img src="{{ $resolveImg($promoProducts[6]) }}" alt="" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23f1f1f1%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-family=%22sans-serif%22 font-size=%2216%22 fill=%22%23999%22 text-anchor=%22middle%22 dy=%22.3em%22%3EJapan Shop%3C/text%3E%3C/svg%3E'"> 
-                                    @endif
-                                    @if($promoProducts->get(7)) <img src="{{ $resolveImg($promoProducts[7]) }}" alt="" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23f1f1f1%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-family=%22sans-serif%22 font-size=%2216%22 fill=%22%23999%22 text-anchor=%22middle%22 dy=%22.3em%22%3EJapan Shop%3C/text%3E%3C/svg%3E'"> 
-                                    @endif
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    @include('partials.home-banners', ['banners' => $banners])
                 </div>
 
                 <!-- ===== PANEL CHÀO MỪNG BÊN PHẢI ===== -->
                 <div class="col-lg-3">
                     <div class="welcome-panel">
-                        <h6 class="fw-bold mb-1"><i class="fa-solid fa-torii-gate text-danger me-1"></i>Chào mừng đến Japan Shop</h6>
-                        <p class="small text-muted mb-3">Ưu đãi dành riêng cho thành viên</p>
+                        <h6 class="fw-bold mb-1"><i class="fa-solid fa-torii-gate text-danger me-1"></i>{{ __('shop.welcome_title') }}</h6>
+                        <p class="small text-muted mb-3">{{ __('shop.welcome_sub') }}</p>
 
                         <div class="d-flex gap-2 mb-3">
                             <div class="text-center flex-fill">
                                 <div class="stat-icon mx-auto mb-1"><i class="fa-solid fa-shield-halved text-danger"></i></div>
-                                <div class="small">Chứng chỉ</div>
+                                <div class="small">{{ __('shop.welcome_cert') }}</div>
                             </div>
                             <div class="text-center flex-fill">
                                 <div class="stat-icon mx-auto mb-1"><i class="fa-solid fa-tags text-danger"></i></div>
-                                <div class="small">Phiếu giảm giá</div>
+                                <div class="small">{{ __('shop.welcome_voucher') }}</div>
                             </div>
                             <div class="text-center flex-fill">
                                 <div class="stat-icon mx-auto mb-1"><i class="fa-solid fa-clock text-danger"></i></div>
-                                <div class="small">Sau nhận hàng</div>
+                                <div class="small">{{ __('shop.welcome_after') }}</div>
                             </div>
                         </div>
 
                         @guest
-                            <a href="{{ route('login') }}" class="btn btn-danger w-100 fw-bold rounded-pill">Đăng nhập ngay</a>
-                            <a href="{{ route('register') }}" class="btn btn-outline-danger w-100 fw-bold rounded-pill mt-2">Đăng ký tài khoản</a>
+                            <a href="{{ route('login') }}" class="btn btn-danger w-100 fw-bold rounded-pill">{{ __('shop.login_now') }}</a>
+                            <a href="{{ route('register') }}" class="btn btn-outline-danger w-100 fw-bold rounded-pill mt-2">{{ __('shop.register') }}</a>
                         @else
-                            <a href="{{ route('home') }}#products-section" class="btn btn-danger w-100 fw-bold rounded-pill">Mua sắm ngay</a>
+                            <a href="{{ route('home') }}#products-section" class="btn btn-danger w-100 fw-bold rounded-pill">{{ __('shop.shop_now') }}</a>
                         @endguest
                     </div>
                 </div>
@@ -423,15 +391,15 @@
                 <div>
                     <h5 class="fw-bold m-0 text-dark">
                         <i class="fa-solid fa-list text-danger me-2"></i>
-                        {{ request('category') ? 'Sản Phẩm Theo Danh Mục' : (request('search') ? 'Kết Quả Tìm Kiếm' : 'Tất Cả Sản Phẩm') }}
+                        {{ request('category') ? __('shop.products_by_category') : (request('search') ? __('shop.search_results') : __('shop.all_products')) }}
                     </h5>
                     <p class="text-muted small m-0 mt-1">
-                        Tìm thấy {{ method_exists($products, 'total') ? $products->total() : $products->count() }} sản phẩm phù hợp
+                        {{ __('shop.found_products', ['count' => method_exists($products, 'total') ? $products->total() : $products->count()]) }}
                     </p>
                 </div>
                 @if(request('category') || request('search'))
                     <a href="{{ route('home') }}" class="btn btn-sm btn-outline-secondary rounded-pill">
-                        <i class="fa-solid fa-xmark me-1"></i> Bỏ lọc
+                        <i class="fa-solid fa-xmark me-1"></i> {{ __('shop.clear_filter') }}
                     </a>
                 @endif
             </div>
@@ -440,9 +408,9 @@
                 <div class="card border-0 shadow-sm text-center p-5 my-4">
                     <div class="card-body">
                         <i class="fa-solid fa-box-open text-muted fa-4x mb-3"></i>
-                        <h5 class="fw-bold text-secondary">Rất tiếc, chưa tìm thấy sản phẩm nào!</h5>
-                        <p class="text-muted small">Hãy thử chọn lại danh mục khác hoặc xóa từ khóa tìm kiếm.</p>
-                        <a href="{{ route('home') }}" class="btn btn-danger rounded-pill px-4 mt-2">Xem tất cả sản phẩm</a>
+                        <h5 class="fw-bold text-secondary">{{ __('shop.empty_title') }}</h5>
+                        <p class="text-muted small">{{ __('shop.empty_text') }}</p>
+                        <a href="{{ route('home') }}" class="btn btn-danger rounded-pill px-4 mt-2">{{ __('shop.empty_cta') }}</a>
                     </div>
                 </div>
             @else
@@ -467,10 +435,10 @@
                 <div class="row g-4 mb-4">
                     <div class="col-lg-4 col-md-6">
                         <h5 class="fw-bold text-danger mb-3"><i class="fa-solid fa-torii-gate me-2"></i>JAPAN SHOP</h5>
-                        <p class="text-muted small">Chuyên cung cấp các mặt hàng nội địa Nhật Bản chất lượng cao: Đồ gia dụng, Bánh kẹo, Mỹ phẩm, Truyện tranh Anime và Quà lưu niệm.</p>
+                        <p class="text-muted small">{{ __('shop.footer_desc') }}</p>
                     </div>
                     <div class="col-lg-2 col-md-6">
-                        <h6 class="fw-bold mb-3">Danh Mục</h6>
+                        <h6 class="fw-bold mb-3">{{ __('shop.footer_categories') }}</h6>
                         <ul class="list-unstyled small text-muted">
                             @foreach($categories->take(4) as $category)
                                 <li class="mb-2"><a href="{{ route('home', ['category' => $category->slug]) }}" class="text-decoration-none text-muted">{{ $category->name }}</a></li>
@@ -478,15 +446,15 @@
                         </ul>
                     </div>
                     <div class="col-lg-3 col-md-6">
-                        <h6 class="fw-bold mb-3">Chính Sách</h6>
+                        <h6 class="fw-bold mb-3">{{ __('shop.footer_policy') }}</h6>
                         <ul class="list-unstyled small text-muted">
-                            <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Chính sách vận chuyển</a></li>
-                            <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Chính sách đổi trả 1-1</a></li>
-                            <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Cam kết bảo mật</a></li>
+                            <li class="mb-2"><a href="#" class="text-decoration-none text-muted">{{ __('shop.policy_shipping') }}</a></li>
+                            <li class="mb-2"><a href="#" class="text-decoration-none text-muted">{{ __('shop.policy_return') }}</a></li>
+                            <li class="mb-2"><a href="#" class="text-decoration-none text-muted">{{ __('shop.policy_privacy') }}</a></li>
                         </ul>
                     </div>
                     <div class="col-lg-3 col-md-6">
-                        <h6 class="fw-bold mb-3">Liên Hệ</h6>
+                        <h6 class="fw-bold mb-3">{{ __('shop.footer_contact') }}</h6>
                         <p class="text-muted small mb-2"><i class="fa-solid fa-location-dot text-danger me-2"></i> TP. Hồ Chí Minh, Việt Nam</p>
                         <p class="text-muted small mb-2"><i class="fa-solid fa-phone text-danger me-2"></i> 0123 456 789</p>
                         <p class="text-muted small"><i class="fa-solid fa-envelope text-danger me-2"></i> support@japanshop.vn</p>
@@ -502,5 +470,6 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ asset('js/home-banners.js') }}"></script>
 </body>
 </html>

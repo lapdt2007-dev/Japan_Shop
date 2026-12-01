@@ -1,0 +1,62 @@
+/* Banner 2x2 trang chủ (chuyển từ Home.css của bản React) */
+.home-banners {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 10px;
+  height: 100%;
+}
+
+.banner-card {
+  padding: 8px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 14px;
+}
+
+.banner-card-title {
+  margin: 0 0 6px;
+  overflow: hidden;
+  font-size: 1rem;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #333;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.banner-slot {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e5e5e5;
+}
+
+.banner-slot-empty {
+  display: grid;
+  place-items: center;
+  color: #aaa;
+  font-size: 1.5rem;
+}
+
+.banner-slot-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.banner-slot-image.active { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .banner-slot-image { transition: none; }
+}
+
+@media (max-width: 575.98px) {
+  .home-banners { grid-template-columns: minmax(0, 1fr); }
+}

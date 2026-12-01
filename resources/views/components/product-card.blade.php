@@ -4,7 +4,7 @@
     <!-- Ảnh + Link Chi Tiết -->
     <a href="{{ Route::has('client.products.show') ? route('client.products.show', $product->slug) : '#' }}" class="product-img-wrapper text-decoration-none">
         <span class="badge bg-danger product-badge">
-            <i class="fa-solid fa-circle-check me-1"></i>Chính hãng
+            <i class="fa-solid fa-circle-check me-1"></i>{{ __('shop.badge_genuine') }}
         </span>
         
         @php
@@ -28,7 +28,7 @@
     <!-- Nội dung sản phẩm -->
     <div class="card-body d-flex flex-column p-3">
         <div class="mb-2">
-            <span class="badge bg-light text-dark border fw-normal">{{ $product->category->name ?? 'Nhật Bản' }}</span>
+            <span class="badge bg-light text-dark border fw-normal">{{ $product->category->name ?? __('shop.default_category') }}</span>
         </div>
         
         <h6 class="card-title fw-bold text-dark text-truncate mb-2" title="{{ $product->name }}">
@@ -45,10 +45,10 @@
         <div class="d-flex justify-content-between align-items-center pt-2 border-top mt-2">
             <div>
                 @if($product->sale_price && $product->sale_price < $product->price)
-                    <div class="price-tag">{{ number_format($product->sale_price, 0, ',', '.') }}đ</div>
-                    <small class="text-muted text-decoration-line-through me-1">{{ number_format($product->price, 0, ',', '.') }}đ</small>
+                    <div class="price-tag">{{ \App\Support\Money::format($product->sale_price) }}</div>
+                    <small class="text-muted text-decoration-line-through me-1">{{ \App\Support\Money::format($product->price) }}</small>
                 @else
-                    <div class="price-tag">{{ number_format($product->price, 0, ',', '.') }}đ</div>
+                    <div class="price-tag">{{ \App\Support\Money::format($product->price) }}</div>
                 @endif
             </div>
 
@@ -57,12 +57,12 @@
                 <form action="{{ route('cart.add', $product->id) }}" method="POST">
                     @csrf
                     <button type="submit" class="btn btn-danger btn-sm rounded-pill px-3 shadow-sm fw-semibold">
-                        <i class="fa-solid fa-cart-plus me-1"></i> Thêm
+                        <i class="fa-solid fa-cart-plus me-1"></i> {{ __('shop.add') }}
                     </button>
                 </form>
             @else
                 <button type="button" class="btn btn-danger btn-sm rounded-pill px-3 shadow-sm fw-semibold">
-                    <i class="fa-solid fa-cart-plus me-1"></i> Thêm
+                    <i class="fa-solid fa-cart-plus me-1"></i> {{ __('shop.add') }}
                 </button>
             @endif
         </div>
