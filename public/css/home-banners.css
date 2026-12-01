@@ -1,4 +1,4 @@
-/* Banner 2x2 trang chủ (chuyển từ Home.css của bản React) */
+/* Banner 2x2 trang chủ  */
 .home-banners {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -61,7 +61,7 @@
   .home-banners { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Video dọc bên phải (chuyển từ Home.css của bản React) */
+/* Video dọc bên phải  */
 .home-video {
   position: relative;
   height: 100%;
@@ -69,9 +69,12 @@
   overflow: hidden;
   border-radius: 14px;
   background: #111;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .home-video video {
+  pointer-events: none;
   position: absolute;
   inset: 0;
   width: 100%;
